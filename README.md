@@ -77,7 +77,7 @@ Or a more modern one:
 
 ![Modern map preview](/images/map_modern.png)
 
-If you click on any room, you have chance to see what's inside. This might prepare you for especially difficult ones.
+If you click on any room, you have a chance to see what's inside. This might prepare you for especially difficult ones.
 
 ![Room preview](/images/room_preview.png)
 
