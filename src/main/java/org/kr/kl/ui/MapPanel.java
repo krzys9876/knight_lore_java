@@ -1,6 +1,5 @@
 package org.kr.kl.ui;
 
-import org.kr.kl.data.DataBlock;
 import org.kr.kl.objects.Font;
 import org.kr.kl.objects.Location;
 import org.kr.kl.objects.Locations;
@@ -67,6 +66,7 @@ public class MapPanel extends GamePanel {
         int attr = loc.getAttr();
         VideoMemory memory = loc.getPreview();
         for(int a = memory.attrStart; a < memory.endExcl; a ++) memory.setByteAt(a, attr);
+        memory.printText(String.format("ROOM %02X", locId), 24, 0, font, Color.getAttribute(Color.WHITE, Color.BLACK, false, false));
         int[] pixels = memory.toPixels(false);
 
         previewPanel.setPixelData(pixels);

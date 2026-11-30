@@ -23,8 +23,8 @@ That was a lot of fun but when it came to actual gameplay it didn't make it any 
 So I decided to rewrite the game in Java using the original source code[^1] that you can easily find 
 in the Internet. I know Z80 assembler and ZX Spectrum internals well enough so that I can focus on actual logic.
 
-Rewriting old code has an enormous educational value. Not only can I just play and tweak maximum lives, 
-I can understand what was once a magic for me.
+Rewriting old code **entirely by hand** has an enormous educational value. Not only can I just play and tweak maximum lives, 
+I can understand what once seemed **magic** for me.
 
 ## State of the game ##
 
@@ -69,7 +69,17 @@ Call it cheating, but this is optional so you don't have to use them!
 ### Map and room preview ###
 
 I remember Knight Lore artisan maps published in computer magazines. Here you can display a simplified
-map and click on any room to see what's inside. This might prepare you for especially difficult ones.
+map. You may choose between a classic style map:
+
+![Classic map preview](/images/map_classic.png)
+
+Or a more modern one:
+
+![Modern map preview](/images/map_modern.png)
+
+If you click on any room, you have chance to see what's inside. This might prepare you for especially difficult ones.
+
+![Room preview](/images/room_preview.png)
 
 ### Objects ###
 
@@ -90,6 +100,10 @@ Also you may wish to make the player immortal by disabling death, stop lives and
 ![Settings preview](/images/settings.png)
 
 ## Version history ##
+
+### 1.1 ###
+
+Add classic style map
 
 ### 1.0 ###
 

@@ -6,7 +6,7 @@
 
     <groupId>org.kr</groupId>
     <artifactId>kl</artifactId>
-    <version>1.0</version>
+    <version>1.1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>

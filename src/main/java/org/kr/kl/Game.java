@@ -18,6 +18,7 @@ public class Game implements Runnable {
     private final GamePanel mainPanel;
     private final GamePanel shadowPanel;
     private final MapPanel mapPanel;
+    private final MapPanelClassic mapPanel2;
     private final ObjectsPanel objectsPanel;
     private final SettingsPanel settingsPanel;
     private final DebugPanel debugPanel1;
@@ -70,13 +71,14 @@ public class Game implements Runnable {
         updateShadowMemory();
     }
 
-    public Game(GamePanel mainPanel, GamePanel shadowPanel, MapPanel mapPanel, ObjectsPanel objectsPanel,
+    public Game(GamePanel mainPanel, GamePanel shadowPanel, MapPanel mapPanel, MapPanelClassic mapPanel2, ObjectsPanel objectsPanel,
                 SettingsPanel settingsPanel,
                 DebugPanel debugPanel1, DebugPanel debugPanel2,
                 ConcurrentSkipListSet<Integer> keyQueue, GameParams params, KeySequence keySequence) {
         this.mainPanel = mainPanel;
         this.shadowPanel = shadowPanel;
         this.mapPanel = mapPanel;
+        this.mapPanel2 = mapPanel2;
         this.objectsPanel = objectsPanel;
         this.settingsPanel = settingsPanel;
         this.debugPanel1 = debugPanel1;
@@ -100,7 +102,11 @@ public class Game implements Runnable {
             displayObjects(l.getPreview());
         }
         this.mapPanel.setLocations(locations);
+        this.mapPanel2.setLocations(locations);
         this.mapPanel.setFont(font_6108);
+        this.mapPanel2.setFont(font_6108);
+        this.mapPanel2.initVideoMemory(spriteData);
+        drawMap();
         this.objectsPanel.setFont(font_6108);
         this.objectsPanel.initVideoMemory(spriteData);
         this.settingsPanel.setFont(font_6108);
@@ -2569,7 +2575,12 @@ public class Game implements Runnable {
         variables.setDisableSpikeBallDrop_5BC0(graphicObjects.playerBottom().isOddRoom());
 
         locations.get(graphicObjects.playerBottom().getScreen()).setVisited();
+        drawMap();
+    }
+
+    private void drawMap() {
         mapPanel.drawMap(locations, graphicObjects.playerBottom().getScreen());
+        mapPanel2.drawMap(locations, graphicObjects.playerBottom().getScreen());
     }
 
     private void update_special_objs_C591() {

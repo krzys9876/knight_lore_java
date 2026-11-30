@@ -9,8 +9,6 @@ import org.kr.kl.utils.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.concurrent.ConcurrentSkipListSet;
 
 public class Main {
@@ -33,6 +31,8 @@ public class Main {
         ScreenPanel screenPreviewPanel = new ScreenPanel(previewPanel);
         MapPanel mapPanel = new MapPanel(previewPanel);
         ScreenPanel screenMapPanel = new ScreenPanel(mapPanel);
+        MapPanelClassic mapPanelClassic = new MapPanelClassic(previewPanel);
+        ScreenPanel screenMapPanelClassic = new ScreenPanel(mapPanelClassic);
         ObjectsPanel objectsPanel = new ObjectsPanel(mapPanel);
         ScreenPanel screenObjectsPanel = new ScreenPanel(objectsPanel);
         SettingsPanel settingsPanel = new SettingsPanel(params);
@@ -46,6 +46,7 @@ public class Main {
         frame.add(screenGamePanel, BorderLayout.CENTER);
 
         screenMapPanel.addMouseListener(mapPanel);
+        screenMapPanelClassic.addMouseListener(mapPanelClassic);
         screenObjectsPanel.addMouseListener(objectsPanel);
         screenSettingsPanel.addMouseListener(settingsPanel);
 
@@ -56,7 +57,8 @@ public class Main {
         menuBar.add(debugMenu);
         frame.setJMenuBar(menuBar);
 
-        ToolWindow.addToggleWindow(frame, windowMenu, "Map", screenMapPanel, new Dimension(mapPanel.BASE_WIDTH, mapPanel.BASE_HEIGHT), null);
+        ToolWindow.addToggleWindow(frame, windowMenu, "Map (modern)", screenMapPanel, new Dimension(mapPanel.BASE_WIDTH, mapPanel.BASE_HEIGHT), null);
+        ToolWindow.addToggleWindow(frame, windowMenu, "Map (classic)", screenMapPanelClassic, new Dimension(mapPanelClassic.BASE_WIDTH * 2, mapPanelClassic.BASE_HEIGHT * 2), null);
         ToolWindow.addToggleWindow(frame, windowMenu, "Preview", screenPreviewPanel, new Dimension(previewPanel.BASE_WIDTH * 2, previewPanel.BASE_HEIGHT * 2), null);
         ToolWindow.addToggleWindow(frame, windowMenu, "Objects", screenObjectsPanel, new Dimension(objectsPanel.BASE_WIDTH * 2, objectsPanel.BASE_HEIGHT * 2), null);
         ToolWindow.addToggleWindow(frame, windowMenu, "Settings", screenSettingsPanel, new Dimension(settingsPanel.BASE_WIDTH * 2, settingsPanel.BASE_HEIGHT * 2), null);
@@ -67,7 +69,7 @@ public class Main {
         frame.setVisible(true);
         screenGamePanel.requestFocus();
 
-        Game game = new Game(gamePanel, shadowPanel, mapPanel, objectsPanel, settingsPanel, debugPanel1, debugPanel2, keyQueue, params, keySequence);
+        Game game = new Game(gamePanel, shadowPanel, mapPanel, mapPanelClassic, objectsPanel, settingsPanel, debugPanel1, debugPanel2, keyQueue, params, keySequence);
         Thread gameThread = new Thread(game);
         gameThread.start();
 

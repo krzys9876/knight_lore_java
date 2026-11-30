@@ -34,12 +34,13 @@ public class GameReplayTest {
         GamePanel panel1 = new GamePanel();
         GamePanel panel2 = new GamePanel();
         MapPanel panel3 = new MapPanel(new GamePanel());
+        MapPanelClassic panel31 = new MapPanelClassic(new GamePanel());
         ObjectsPanel panel4 = new ObjectsPanel(panel3);
         SettingsPanel panel5 = new SettingsPanel(params);
         DebugPanel debugPanel1 = new TestDebugPanel();
         DebugPanel debugPanel2 = new TestDebugPanel();
         ConcurrentSkipListSet<Integer> keyQueue = new ConcurrentSkipListSet<>();
-        Game game = new Game(panel1, panel2, panel3, panel4, panel5, debugPanel1, debugPanel2, keyQueue, params, keySequence);
+        Game game = new Game(panel1, panel2, panel3, panel31, panel4, panel5, debugPanel1, debugPanel2, keyQueue, params, keySequence);
 
         Map<String, Long> hashes = new HashMap<>();
         try(var lines = Files.lines(Path.of(referencePath, "hashes.txt"))) {
